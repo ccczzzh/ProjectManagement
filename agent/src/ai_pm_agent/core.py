@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 import sqlite3
 import urllib.error
@@ -42,7 +41,7 @@ def load_config(path: Path) -> dict[str, Any]:
         raise ValueError("Config branch is invalid.")
     files = config.get("project_files", [])
     if not isinstance(files, list) or any(
-        not isinstance(item, str) or not item or item.startswith("/") or ".." in Path(item).parts
+        not isinstance(item, str) or not item or item.startswith("/") or "\\" in item or "\x00" in item or ".." in Path(item).parts
         for item in files
     ):
         raise ValueError("project_files must be a list of safe repository-relative paths.")

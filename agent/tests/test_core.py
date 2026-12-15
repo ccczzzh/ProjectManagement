@@ -1,12 +1,15 @@
 """Offline tests for deterministic assessment and safety boundaries."""
 
 import json
+import sys
 import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ai_pm_agent.core import GitHubReadOnlyClient, RunStore, assess, load_config, render_markdown
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+
+from ai_pm_agent.core import GitHubReadOnlyClient, RunStore, assess, collect, load_config, render_markdown
 
 
 class CoreTests(unittest.TestCase):
@@ -31,6 +34,53 @@ class CoreTests(unittest.TestCase):
         client = GitHubReadOnlyClient("dummy-token")
         with self.assertRaises(ValueError):
             client.get("https://example.com/anything")
+
+
+    def test_client_exposes_no_write_methods(self):
+        client = GitHubReadOnlyClient("dummy-token")
+        for method in ("post", "put", "patch", "delete"):
+            self.assertFalse(hasattr(client, method))
+
+    def test_collect_rejects_repository_identity_mismatch(self):
+        class FakeClient:
+            def get(self, path):
+                return {"full_name": "someone/else", "id": 123}
+        config = {
+            "repository": "owner/repo", "repository_id": None, "branch": "main",
+            "project_files": [], "max_pages": 1, "per_page": 100,
+            "request_timeout_seconds": 20, "stale_after_days": 30
+        }
+        with self.assertRaisesRegex(RuntimeError, "identity mismatch"):
+            collect(FakeClient(), config)
+
+    def test_collect_pins_project_file_to_branch_commit(self):
+        commit = "a" * 40
+        class FakeClient:
+            def __init__(self):
+                self.pinned = False
+            def get(self, path):
+                if path == "/repos/owner/repo":
+                    return {"full_name": "owner/repo", "id": 123, "private": True,
+                            "html_url": "https://github.com/owner/repo"}
+                if path == "/repos/owner/repo/branches/main":
+                    return {"commit": {"sha": commit}}
+                if path.startswith("/repos/owner/repo/contents/README.md?"):
+                    self.pinned = "ref=" + commit in path
+                    return {"type": "file", "sha": "b" * 40, "size": 20,
+                            "html_url": "https://github.com/owner/repo/blob/main/README.md"}
+                if "/issues?" in path or "/pulls?" in path:
+                    return []
+                raise AssertionError("Unexpected API request: " + path)
+        fake = FakeClient()
+        config = {
+            "repository": "owner/repo", "repository_id": 123, "branch": "main",
+            "project_files": ["README.md"], "max_pages": 2, "per_page": 100,
+            "request_timeout_seconds": 20, "stale_after_days": 30
+        }
+        result = collect(fake, config)
+        self.assertEqual(result["commit_sha"], commit)
+        self.assertTrue(fake.pinned)
+        self.assertEqual(result["project_files"][0]["pinned_commit"], commit)
 
     def test_assessment_does_not_invent_overall_rag(self):
         observed = {

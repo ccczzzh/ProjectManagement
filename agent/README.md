@@ -64,10 +64,12 @@ The initial assessor reports observable signals only: open issue/PR counts, item
 ## Tests
 
 ```bash
+python -m pip install -e agent
 python -m unittest discover -s agent/tests -v
+ai-pm-observe --help
 ```
 
-Tests are offline and use synthetic data. They do not validate live GitHub permissions or a deployed runtime.
+Tests are offline and use synthetic data. They do not validate live GitHub permissions or a deployed runtime. See [Validation and Pilot Runbook](VALIDATION_AND_PILOT_RUNBOOK.md) for staged acceptance.
 
 ## Current readiness
 
