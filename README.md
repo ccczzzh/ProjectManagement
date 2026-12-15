@@ -10,15 +10,24 @@ A proportionate, evidence-based management framework for software, IT, AI/ML, da
 5. [Project Management Template Pack](docs/PROJECT_MANAGEMENT_TEMPLATES.md)
 
 ## Autonomous AI Project Manager — Hybrid Architecture
-The framework supports a ChatGPT governance/supervision layer, a persistent execution agent and GitHub as the evidence/change-history layer.
-1. [AI Project Manager Operating Model](docs/AI_PROJECT_MANAGER_OPERATING_MODEL.md)
-2. [Autonomous Project Workflow](docs/AUTONOMOUS_PROJECT_WORKFLOW.md)
-3. [AI Project Manager Decision Policy](docs/AI_PROJECT_MANAGER_DECISION_POLICY.md)
-4. [GitHub Autonomous Operations](docs/GITHUB_AUTONOMOUS_OPERATIONS.md)
-5. [Autonomous Review and Quality Gate](docs/AUTONOMOUS_REVIEW_AND_QUALITY_GATE.md)
-6. [Autonomous Operational Cycle](docs/AUTONOMOUS_OPERATIONAL_CYCLE.md)
+The framework supports ChatGPT governance/supervision, a persistent execution agent and GitHub as the evidence/change-history layer.
 
-Operating loop: Discover → Validate → Assess → Prioritise → Plan → Authorise → Execute → Verify → Record → Reassess. These documents define policy; they do not deploy or activate an agent. Autonomous execution requires a configured runtime, least-privilege GitHub connection, durable run state, triggers, monitoring and Owner-approved delegation. Until readiness is verified, use Observe/Plan mode only.
+### Operating standards
+- [AI Project Manager Operating Model](docs/AI_PROJECT_MANAGER_OPERATING_MODEL.md)
+- [Autonomous Project Workflow](docs/AUTONOMOUS_PROJECT_WORKFLOW.md)
+- [AI Project Manager Decision Policy](docs/AI_PROJECT_MANAGER_DECISION_POLICY.md)
+- [GitHub Autonomous Operations](docs/GITHUB_AUTONOMOUS_OPERATIONS.md)
+- [Autonomous Review and Quality Gate](docs/AUTONOMOUS_REVIEW_AND_QUALITY_GATE.md)
+- [Autonomous Operational Cycle](docs/AUTONOMOUS_OPERATIONAL_CYCLE.md)
+
+### Runtime implementation
+- [Runtime Blueprint](docs/AUTONOMOUS_AI_PM_RUNTIME_BLUEPRINT.md)
+- [Component and Interface Contracts](docs/AUTONOMOUS_AI_PM_COMPONENT_AND_INTERFACE_CONTRACTS.md)
+- [Security and Deployment Standard](docs/AUTONOMOUS_AI_PM_SECURITY_AND_DEPLOYMENT_STANDARD.md)
+- [Implementation Roadmap](docs/AUTONOMOUS_AI_PM_IMPLEMENTATION_ROADMAP.md)
+- [Pilot Acceptance Criteria](docs/AUTONOMOUS_AI_PM_PILOT_ACCEPTANCE_CRITERIA.md)
+
+The operating loop is Discover → Validate → Assess → Prioritise → Plan → Authorise → Execute → Verify → Record → Reassess. These documents define standards and implementation design; they do not deploy or activate an agent. Autonomous operation requires a configured runtime, least-privilege identity, durable state, triggers, monitoring and Owner-approved delegation. Until readiness is evidenced, use Observe/Plan mode only.
 
 ## Framework architecture
 - **L1 — Enterprise Governance:** authority, portfolio, gates and document control.
