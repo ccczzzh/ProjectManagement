@@ -22,8 +22,9 @@ Never put a token in the configuration file. Set it in the process environment a
 Example:
 
 ```bash
+python -m pip install -e agent
 export GITHUB_TOKEN="YOUR_READ_ONLY_TOKEN"
-python -m ai_pm_agent --config agent/config.json --output-dir agent/output --database agent/state/runs.sqlite3
+ai-pm-observe --config agent/config.json --output-dir agent/output --database agent/state/runs.sqlite3
 ```
 
 Run from the repository root. Alternatively install the package in editable mode:
