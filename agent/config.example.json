@@ -1,0 +1,13 @@
+{
+  "repository": "OWNER/REPOSITORY",
+  "repository_id": null,
+  "branch": "main",
+  "project_files": [
+    "README.md",
+    "docs/MASTER_PROJECT_MANAGEMENT_FRAMEWORK.md"
+  ],
+  "max_pages": 3,
+  "per_page": 100,
+  "stale_after_days": 30,
+  "request_timeout_seconds": 20
+}
