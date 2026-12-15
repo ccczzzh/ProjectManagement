@@ -3,11 +3,22 @@
 A proportionate, evidence-based management framework for software, IT, AI/ML, data and digital transformation projects.
 
 ## Start here
-1. [Master Project Management Framework](docs/MASTER_PROJECT_MANAGEMENT_FRAMEWORK.md) — framework architecture, lifecycle, governance principles and tailoring.
-2. [Project Initiation Governance](docs/PROJECT_INITIATION_GOVERNANCE.md) — intake, feasibility and project mandate.
-3. [Project Integration Management](docs/PROJECT_INTEGRATION_MANAGEMENT.md) — integrated planning and delivery control.
-4. [Framework 2.0 Integration and Acceptance](docs/FRAMEWORK_2_0_INTEGRATION_AND_ACCEPTANCE.md) — document catalogue, integration rules and adoption checks.
-5. [Project Management Template Pack](docs/PROJECT_MANAGEMENT_TEMPLATES.md) — reusable minimum record structures.
+1. [Master Project Management Framework](docs/MASTER_PROJECT_MANAGEMENT_FRAMEWORK.md)
+2. [Project Initiation Governance](docs/PROJECT_INITIATION_GOVERNANCE.md)
+3. [Project Integration Management](docs/PROJECT_INTEGRATION_MANAGEMENT.md)
+4. [Framework 2.0 Integration and Acceptance](docs/FRAMEWORK_2_0_INTEGRATION_AND_ACCEPTANCE.md)
+5. [Project Management Template Pack](docs/PROJECT_MANAGEMENT_TEMPLATES.md)
+
+## Autonomous AI Project Manager — Hybrid Architecture
+The framework supports a ChatGPT governance/supervision layer, a persistent execution agent and GitHub as the evidence/change-history layer.
+1. [AI Project Manager Operating Model](docs/AI_PROJECT_MANAGER_OPERATING_MODEL.md)
+2. [Autonomous Project Workflow](docs/AUTONOMOUS_PROJECT_WORKFLOW.md)
+3. [AI Project Manager Decision Policy](docs/AI_PROJECT_MANAGER_DECISION_POLICY.md)
+4. [GitHub Autonomous Operations](docs/GITHUB_AUTONOMOUS_OPERATIONS.md)
+5. [Autonomous Review and Quality Gate](docs/AUTONOMOUS_REVIEW_AND_QUALITY_GATE.md)
+6. [Autonomous Operational Cycle](docs/AUTONOMOUS_OPERATIONAL_CYCLE.md)
+
+Operating loop: Discover → Validate → Assess → Prioritise → Plan → Authorise → Execute → Verify → Record → Reassess. These documents define policy; they do not deploy or activate an agent. Autonomous execution requires a configured runtime, least-privilege GitHub connection, durable run state, triggers, monitoring and Owner-approved delegation. Until readiness is verified, use Observe/Plan mode only.
 
 ## Framework architecture
 - **L1 — Enterprise Governance:** authority, portfolio, gates and document control.
@@ -16,10 +27,7 @@ A proportionate, evidence-based management framework for software, IT, AI/ML, da
 - **L4 — Project Operations:** AI/ML, DevOps, release, operations, procurement and vendors.
 - **L5 — Evidence and Audit:** traceable decisions, approvals, baselines, verification and controlled records.
 
-The layers organise the standards; they do not require separate teams or committees.
-
 ## Management standards
-
 ### Enterprise and integrated management
 - [Portfolio Management](docs/PORTFOLIO_MANAGEMENT.md)
 - [Project Authority and RACI](docs/PROJECT_AUTHORITY_AND_RACI.md)
@@ -32,8 +40,7 @@ The layers organise the standards; they do not require separate teams or committ
 - [Project Closure and Handover Management](docs/PROJECT_CLOSURE_HANDOVER_MANAGEMENT.md)
 - [Benefits Realisation Management](docs/BENEFITS_REALISATION_MANAGEMENT.md)
 
-### Original six management standards
-The original six standards are retained as the detailed project-level controls:
+### Original six management standards — retained
 - [Scope Management](docs/Project_manager_scope_management.md)
 - [Schedule Management](docs/PROJECT_MANAGER_SCHEDULE_MANAGEMENT.md)
 - [Cost Management](docs/PROJECT_MANAGER_COST_MANAGEMENT.md)
@@ -53,7 +60,7 @@ The original six standards are retained as the detailed project-level controls:
 ## Operating principles
 Evidence-Based · Materiality · Proportional Controls · Minimum Sufficient Work · Independent Checking · Controlled Change · Completion First · No Unnecessary Governance.
 
-Use existing authoritative registers and systems. Tailor controls to project size, risk and complexity. A template or standard does not itself constitute approval, compliance, certification or production validation.
+Use authoritative registers and systems. Tailor controls to project size, risk and complexity. A standard or template does not itself constitute approval, compliance, certification or production validation.
 
 ## Framework maintenance
 See [Framework 2.0 Integration and Acceptance](docs/FRAMEWORK_2_0_INTEGRATION_AND_ACCEPTANCE.md) for integration rules, adoption criteria, limitations and maintenance expectations.
