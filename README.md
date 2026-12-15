@@ -29,7 +29,7 @@ The framework supports ChatGPT governance/supervision, a persistent execution ag
 
 The operating loop is Discover → Validate → Assess → Prioritise → Plan → Authorise → Execute → Verify → Record → Reassess. These documents define standards and implementation design; they do not deploy or activate an agent. Autonomous operation requires a configured runtime, least-privilege identity, durable state, triggers, monitoring and Owner-approved delegation. Until readiness is evidenced, use Observe/Plan mode only.
 
-## Framework architecture
+## Read-only AI Project Manager MVP\n\n- [Agent implementation and setup](agent/README.md)\n- Source: `agent/src/ai_pm_agent/`\n- Offline tests: `agent/tests/`\n\nThe MVP is a local, manually invoked, read-only observer. Credentials, pilot repository selection, runtime hosting, scheduling and acceptance execution remain unconfigured.\n\n## Framework architecture
 - **L1 — Enterprise Governance:** authority, portfolio, gates and document control.
 - **L2 — Integrated Project Management:** initiation, integration, stakeholders, communication, issues, dependencies, change, closure and benefits.
 - **L3 — Technical Project Management:** software delivery, architecture, security, privacy, compliance and data.
